@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дневник смыслов — Личный блог Дианы Дынниковой</title>
+  <style>
+    :root {
+      --bg: #fbf9f5;
+      --surface: #ffffff;
+      --text: #1e1d1b;
+      --muted: #645f59;
+      --accent: #8f4734;
+      --accent-soft: #f3e8e4;
+      --accent-hover: #733626;
+      --border: #e8e1d7;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(30, 29, 27, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, .blog-brand {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1060px, 92%);
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 80px 0;
+      scroll-margin-top: 76px;
+    }
+
+    /* Шапка блога */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 249, 245, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 20px;
+    }
+
+    .blog-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--accent);
+    }
+
+    .burger {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* Приветственный блок блога */
+    .hero {
+      padding: 68px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .blog-kicker {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.18;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.07rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .author-frame {
+      position: relative;
+      max-width: 380px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 14px 14px 20px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .author-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #ece5db;
+    }
+
+    .author-caption {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+
+    .adaptive-svg-stamp {
+      position: absolute;
+      right: -18px;
+      top: -18px;
+      width: clamp(68px, 11vw, 96px);
+      height: auto;
+      pointer-events: none;
+    }
+
+    /* Об авторе и рубрики */
+    .about {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 36px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .about-essay p + p {
+      margin-top: 16px;
+    }
+
+    .rubrics {
+      display: grid;
+      gap: 14px;
+    }
+
+    .rubric-card {
+      padding: 18px 20px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .rubric-card strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    .rubric-card span {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Лента постов с фотогалереей (сетка 2 колонки) */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #ece5db;
+    }
+
+    .post-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .post-tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .post-body h3 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .post-excerpt {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .post-full {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .post-full.open {
+      display: block;
+    }
+
+    .read-more-btn {
+      align-self: flex-start;
+      margin-top: 16px;
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .read-more-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Обратная связь для читателей */
+    .contacts-wrap {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .contact-note {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .contact-note h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-note p {
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-size: 0.96rem;
+    }
+
+    .contact-link {
+      display: block;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-status {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      min-height: 20px;
+    }
+
+    .form-status.error {
+      color: #b91c1c;
+    }
+
+    .form-status.success {
+      color: #15803d;
+    }
+
+    /* Футер */
+    .footer {
+      background: #1e1d1b;
+      color: #f3efe9;
+      padding: 40px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-contacts a {
+      color: #e6dfd5;
+      font-size: 0.94rem;
+    }
+
+    .footer-contacts a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .social-link:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .copyright {
+      width: 100%;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.87rem;
+      color: #b5aea4;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .about-grid,
+      .contacts-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 48px 0 60px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .burger {
+        display: inline-flex;
+      }
+
+      .nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        padding: 16px 4%;
+      }
+
+      .nav.open {
+        display: block;
+      }
+
+      .nav-list {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .posts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="blog-brand">
+        <!-- Адаптивная SVG-иконка пера/блокнота для логотипа блога -->
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="8" fill="#8f4734"/>
+          <path d="M9 19L10.5 14L17.5 7L21 10.5L14 17.5L9 19Z" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <span>Блог Дианы Дынниковой</span>
+      </a>
+
+      <button class="burger" id="burgerBtn" type="button" aria-label="Открыть меню">☰</button>
+
+      <nav class="nav" id="mainNav" aria-label="Меню блога">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#home">Главная</a></li>
+          <li><a class="nav-link" href="#about">Об авторе</a></li>
+          <li><a class="nav-link" href="#posts">Записи</a></li>
+          <li><a class="nav-link" href="#contacts">Обратная связь</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Главная страница блога -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="blog-kicker">Авторский блог • Личный бренд</span>
+          <h1>Заметки о визуальной культуре, вдохновении и поисках своего голоса</h1>
+          <p>
+            Привет! Я Диана Дынникова, и это мой личный онлайн-дневник. Здесь я делюсь наблюдениями
+            о стиле и личном бренде, рассказываю о книгах, любимых кофейнях, маленьких открытиях
+            и проектах, которые наполняют повседневность смыслом.
+          </p>
+          <div class="hero-actions">
+            <a href="#posts" class="btn btn-primary">Читать свежие записи</a>
+            <a href="#about" class="btn btn-outline">Познакомиться ближе</a>
+          </div>
+        </div>
+
+        <div class="author-frame">
+          <!--
+            ============================================================
+            КУДА ВСТАВЛЯТЬ ОРИГИНАЛЬНОЕ ФОТО АВТОРА БЛОГА:
+            Создайте папку "images" рядом с этим файлом index.html
+            и загрузите туда своё фото с именем "diana-author.jpg".
+            ============================================================
+          -->
+          <img
+            src="images/diana-author.jpg"
+            alt="Диана Дынникова — автор блога"
+            class="author-photo"
+          >
+          <p class="author-caption">Диана Дынникова — пишу о жизни, эстетике и идеях</p>
+
+          <!-- Адаптивная векторная графика (SVG-печать блога) -->
+          <svg class="adaptive-svg-stamp" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#e8e1d7" stroke-width="2"/>
+            <circle cx="50" cy="50" r="36" stroke="#8f4734" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <path d="M50 28L55 45L72 50L55 55L50 72L45 55L28 50L45 45L50 28Z" fill="#8f4734"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Об авторе и рубрики блога -->
+    <section id="about" class="about">
+      <div class="container">
+        <h2 class="section-title">Об авторе и этом блоге</h2>
+        <p class="section-subtitle">
+          Почему в эпоху коротких лент мне захотелось создать спокойное место для длинных мыслей и честных историй.
+        </p>
+
+        <div class="about-grid">
+          <div class="about-essay">
+            <p>
+              Этот блог появился из привычки записывать важные впечатления в блокнот. Со временем
+              короткие заметки превратились в полноценные эссе о том, как складывается личный стиль,
+              почему визуальная среда влияет на настроение и как не потерять индивидуальность в потоке
+              быстрых трендов.
+            </p>
+            <p>
+              Я верю, что сильный личный бренд рождается из искренности. Здесь нет идеальных глянцевых
+              инструкций — только живой опыт, разборы интересных визуальных находок, подборки фотографий
+              из поездок и размышления о том, как делать любимое дело с удовольствием.
+            </p>
+          </div>
+
+          <div class="rubrics">
+            <div class="rubric-card">
+              <strong>Эстетика будней</strong>
+              <span>Фотозарисовки, утренние ритуалы и детали, которые делают день особенным.</span>
+            </div>
+            <div class="rubric-card">
+              <strong>Личный бренд без фальши</strong>
+              <span>Мысли о самовыражении, голосе автора и визуальном порядке в проектах.</span>
+            </div>
+            <div class="rubric-card">
+              <strong>Книги и вдохновение</strong>
+              <span>Честные впечатления от прочитанного, выставок, кино и новых мест.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Записи блога и фотогалерея (CSS Grid, 2 колонки) -->
+    <section id="posts">
+      <div class="container">
+        <h2 class="section-title">Записи и фотоистории</h2>
+        <p class="section-subtitle">
+          Четыре недавние заметки из моего дневника. Нажмите «Читать полностью», чтобы открыть весь текст записи.
+        </p>
+
+        <div class="posts-grid">
+          <article class="post-card">
+            <!--
+              ============================================================
+              КУДА ВСТАВЛЯТЬ ФОТО ДЛЯ ЗАПИСИ №1:
+              Положите фото в папку "images" под именем "blog-1.jpg"
+              ============================================================
+            -->
+            <img src="images/blog-1.jpg" alt="Утренний свет и рабочий блокнот" class="post-img">
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="post-tag">Эстетика будней</span>
+                <time datetime="2026-11-28">28 ноября 2026</time>
+              </div>
+              <h3>Как утренние 20 минут без телефона возвращают ясность мыслей</h3>
+              <p class="post-excerpt">
+                Попробовала неделю начинать день не с уведомлений, а с чашки чая, дневного света
+                и короткого списка идей на бумаге.
+              </p>
+              <div class="post-full">
+                Уже на третий день заметила, что тревожность снизилась, а решения по проектам стали
+                приходить быстрее. Когда мозг не перегружен чужими новостями с первых минут утра,
+                появляется пространство для собственных наблюдений и творчества.
+              </div>
+              <button type="button" class="read-more-btn">Читать полностью →</button>
+            </div>
+          </article>
+
+          <article class="post-card">
+            <!--
+              ============================================================
+              КУДА ВСТАВЛЯТЬ ФОТО ДЛЯ ЗАПИСИ №2:
+              Положите фото в папку "images" под именем "blog-2.jpg"
+              ============================================================
+            -->
+            <img src="images/blog-2.jpg" alt="Детали стиля и палитра оттенков" class="post-img">
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="post-tag">Личный бренд</span>
+                <time datetime="2026-11-19">19 ноября 2026</time>
+              </div>
+              <h3>Почему личный бренд начинается с честности, а не с логотипа</h3>
+              <p class="post-excerpt">
+                Многие спешат заказать фирменные цвета, ещё не ответив себе на главный вопрос:
+                о чём именно они хотят говорить с людьми.
+              </p>
+              <div class="post-full">
+                Люди запоминают не идеальную картинку, а интонацию, отношение к деталям и последовательность.
+                Когда вы понимаете свои сильные стороны и не пытаетесь копировать чужую подачу,
+                визуал складывается естественно и начинает работать на доверие.
+              </div>
+              <button type="button" class="read-more-btn">Читать полностью →</button>
+            </div>
+          </article>
+
+          <article class="post-card">
+            <!--
+              ============================================================
+              КУДА ВСТАВЛЯТЬ ФОТО ДЛЯ ЗАПИСИ №3:
+              Положите фото в папку "images" под именем "blog-3.jpg"
+              ============================================================
+            -->
+            <img src="images/blog-3.jpg" alt="Прогулка по городу и архитектура" class="post-img">
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="post-tag">Фотозаметки</span>
+                <time datetime="2026-11-08">8 ноября 2026</time>
+              </div>
+              <h3>Осенние маршруты: как учиться видеть композицию на обычной прогулке</h3>
+              <p class="post-excerpt">
+                Взяла камеру и прошла по знакомым улицам без цели — только ловила тени,
+                фактуры фасадов и тёплые отражения в окнах.
+              </p>
+              <div class="post-full">
+                Насмотренность тренируется не только на сайтах с подборками, но и в реальной жизни.
+                Стоит поднять взгляд чуть выше привычной линии горизонта, и даже знакомый переулок
+                становится источником новых цветовых сочетаний и идей для съёмок.
+              </div>
+              <button type="button" class="read-more-btn">Читать полностью →</button>
+            </div>
+          </article>
+
+          <article class="post-card">
+            <!--
+              ============================================================
+              КУДА ВСТАВЛЯТЬ ФОТО ДЛЯ ЗАПИСИ №4:
+              Положите фото в папку "images" под именем "blog-4.jpg"
+              ============================================================
+            -->
+            <img src="images/blog-4.jpg" alt="Любимые книги на деревянном столе" class="post-img">
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="post-tag">Вдохновение</span>
+                <time datetime="2026-10-27">27 октября 2026</time>
+              </div>
+              <h3>Три книги о творчестве, к которым я возвращаюсь каждую осень</h3>
+              <p class="post-excerpt">
+                Собрала небольшую полку историй и эссе, которые бережно поддерживают в моменты,
+                когда кажется, что свежих идей больше нет.
+              </p>
+              <div class="post-full">
+                В творческой работе спады неизбежны, и важно не ругать себя за паузу, а сменить угол зрения.
+                Хорошая книга помогает замедлиться, переосмыслить накопленный опыт и снова почувствовать
+                любопытство к миру.
+              </div>
+              <button type="button" class="read-more-btn">Читать полностью →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Обратная связь -->
+    <section id="contacts">
+      <div class="container">
+        <h2 class="section-title">Написать автору</h2>
+        <p class="section-subtitle">
+          Буду рада откликам на статьи, вопросам, предложениям тем для новых заметок или идеям о сотрудничестве.
+        </p>
+
+        <div class="contacts-wrap">
+          <div class="contact-note">
+            <h3>Прямая связь</h3>
+            <p>
+              Вы можете написать мне через форму справа или связаться напрямую по телефону и электронной почте.
+              Обычно отвечаю в течение дня.
+            </p>
+            <a class="contact-link" href="tel:+79991234567">+7 (999) 123-45-67</a>
+            <a class="contact-link" href="mailto:diana.dynnikova@mail.ru">diana.dynnikova@mail.ru</a>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="userName">Имя</label>
+              <input type="text" id="userName" name="name" placeholder="Как вас зовут?" required>
+            </div>
+
+            <div class="form-group">
+              <label for="userEmail">Email</label>
+              <input type="email" id="userEmail" name="email" placeholder="example@mail.ru" required>
+            </div>
+
+            <div class="form-group">
+              <label for="userMessage">Сообщение</label>
+              <textarea id="userMessage" name="message" rows="4" placeholder="Поделитесь мнением о блоге или предложите тему..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Отправить письмо</button>
+            <p class="form-status" id="formStatus" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Футер блога -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-contacts">
+        <a href="tel:+79088543910">+7 (908) 854-39-10</a>
+        <a href="mailto:dina.dynnikova@bk.ru">dina.dynnikova@bk.ru</a>
+      </div>
+
+      <div class="socials">
+        <a class="social-link" href="https://t.me/diii_n_aaa" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 2L11 13"/>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+          </svg>
+        </a>
+
+        <a class="social-link" href="https://vk.ru/diiiiaaaanna" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13.16 18.13C6.88 18.13 3.3 13.83 3.15 6.67H6.3C6.4 11.93 8.72 14.15 10.55 14.61V6.67H13.52V11.2C15.32 11 17.22 8.94 17.86 6.67H20.82C20.33 9.48 18.27 11.54 16.81 12.39C18.27 13.08 20.62 14.88 21.52 18.13H18.26C17.56 15.96 15.82 14.28 13.52 14.05V18.13H13.16Z"/>
+          </svg>
+        </a>
+      </div>
+
+      <p class="copyright">© 2026 Личный блог Дианы Дынниковой. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Мобильное меню
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mainNav = document.getElementById('mainNav');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    burgerBtn.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+      });
+    });
+
+    // Раскрытие полного текста записей блога
+    const readMoreButtons = document.querySelectorAll('.read-more-btn');
+
+    readMoreButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const postBody = button.closest('.post-body');
+        const fullText = postBody.querySelector('.post-full');
+        const isOpen = fullText.classList.toggle('open');
+        button.textContent = isOpen ? 'Свернуть ↑' : 'Читать полностью →';
+      });
+    });
+
+    // Валидация формы обратной связи (проверка наличия @ в email)
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById('userName').value.trim();
+      const email = document.getElementById('userEmail').value.trim();
+      const message = document.getElementById('userMessage').value.trim();
+
+      formStatus.className = 'form-status';
+
+      if (!name) {
+        formStatus.textContent = 'Пожалуйста, укажите ваше имя.';
+        formStatus.classList.add('error');
+        return;
+      }
+
+      if (!email || !email.includes('@')) {
+        formStatus.textContent = 'Введите корректный email (должен содержать символ @).';
+        formStatus.classList.add('error');
+        return;
+      }
+
+      if (!message) {
+        formStatus.textContent = 'Напишите текст сообщения.';
+        formStatus.classList.add('error');
+        return;
+      }
+
+      formStatus.textContent = 'Спасибо за письмо! Ваше сообщение отправлено автору блога.';
+      formStatus.classList.add('success');
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
